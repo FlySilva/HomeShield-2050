@@ -1,14 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import {
-  Activity,
-  Boxes,
-  FileStack,
-  Lock,
-  Network,
-  ShieldCheck,
-  Siren,
-  Users,
-} from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Activity, Boxes, FileStack, Lock, Network, ShieldCheck, Siren, Users } from "lucide-react";
 
 import { Topology } from "@/components/homeshield/Topology";
 import { TeamMatrix } from "@/components/homeshield/TeamMatrix";
@@ -124,9 +115,17 @@ function Index() {
               </a>
             ))}
           </nav>
-          <span className="inline-flex items-center gap-2 rounded-full border border-success/45 bg-success/10 px-3 py-1 font-mono text-[10px] tracking-widest text-success uppercase">
-            <span className="h-1.5 w-1.5 rounded-full bg-success" /> operacional
-          </span>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <Link
+              to="/simulacao"
+              className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-2 font-mono text-[10px] font-semibold tracking-wide text-primary-foreground uppercase transition-opacity hover:opacity-90"
+            >
+              <Activity className="h-3.5 w-3.5" /> Abrir simulação
+            </Link>
+            <span className="hidden items-center gap-2 rounded-full border border-success/45 bg-success/10 px-3 py-1 font-mono text-[10px] tracking-widest text-success uppercase lg:inline-flex">
+              <span className="h-1.5 w-1.5 rounded-full bg-success" /> operacional
+            </span>
+          </div>
         </div>
       </header>
 
@@ -144,9 +143,9 @@ function Index() {
               </span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Documentação técnica completa de uma residência conectada protegida por
-              segmentação de rede, firewall com IPS, identidade centralizada, DNS cifrado,
-              automação de resposta e backups imutáveis — validada por testes ofensivos reais.
+              Documentação técnica completa de uma residência conectada protegida por segmentação de
+              rede, firewall com IPS, identidade centralizada, DNS cifrado, automação de resposta e
+              backups imutáveis — validada por testes ofensivos reais.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a
@@ -155,12 +154,12 @@ function Index() {
               >
                 <Network className="h-4 w-4" /> Ver topologia interativa
               </a>
-              <a
-                href="#incidente"
+              <Link
+                to="/simulacao"
                 className="inline-flex items-center gap-2 rounded-md border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-surface-2"
               >
-                <Siren className="h-4 w-4 text-danger" /> Simular incidente
-              </a>
+                <Siren className="h-4 w-4 text-danger" /> Abrir simulação completa
+              </Link>
             </div>
 
             <dl className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border lg:grid-cols-4">
